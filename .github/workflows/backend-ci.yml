@@ -30,3 +30,17 @@ jobs:
       - name: Run tests and build
         working-directory: backend
         run: chmod +x mvnw && ./mvnw clean verify
+    services:
+        postgres:
+            image: postgres:17
+            env:
+                POSTGRES_DB: intranet_db
+                POSTGRES_USER: intranet_user
+                POSTGRES_PASSWORD: intranet_dev_password
+            ports:
+                - 5432:5432
+            options: >-
+                --health-cmd "pg_isready -U intranet_user -d intranet_db"
+                --health-interval 5s
+                --health-timeout 5s
+                --health-retries 10
